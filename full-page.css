@@ -1015,22 +1015,6 @@ body,
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
-/* Cloud puffs peeking over the top edge of each bubble */
-.game_comments_widget .community_post::before {
-  content: "";
-  position: absolute;
-  top: -30px;
-  left: 26px;
-  width: 96px;
-  height: 42px;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18px 28px, #fff 15px, transparent 16px),
-    radial-gradient(circle at 46px 22px, #fff 19px, transparent 20px),
-    radial-gradient(circle at 78px 29px, #fff 13px, transparent 14px);
-  filter: drop-shadow(0 -1px 0 rgba(28, 92, 168, 0.25));
-}
-
 /* Float up gently on hover */
 .game_comments_widget .community_post:hover {
   transform: translateY(-4px);
@@ -1045,10 +1029,6 @@ body,
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.16);
   box-shadow: 0 4px 0 rgba(28, 92, 168, 0.35);
-}
-.game_comments_widget .community_post .community_post::before {
-  transform: scale(0.7);
-  transform-origin: left bottom;
 }
 
 /* Comment text: white with a soft sky-blue shadow so it reads over the clouds */
