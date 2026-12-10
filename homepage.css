@@ -1,0 +1,247 @@
+/* =========================================================
+   HOMEPAGE-ONLY STYLESHEET
+   Keep this file separate from the Cloud/game-page stylesheet.
+   ========================================================= */
+
+/* BACKGROUND */
+.user_page .bg {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, yellow 0%, yellow 25%, yellow 51%, #ff357f 100%);
+  background-size: 300% 300%;
+  animation: homepage-animate-bg 20s ease infinite;
+}
+
+@keyframes homepage-animate-bg {
+  0%, 100% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* BODY */
+body.user_page,
+body:has(.user_page) {
+  cursor: url("https://i.imgur.com/t6WCljH.png"), auto;
+  opacity: 0;
+  animation: homepage-fade-in-right .75s .2s forwards;
+  background: url("https://i.imgur.com/gdWSd2h.png") center/cover fixed no-repeat;
+  border-color: #343642;
+}
+
+@keyframes homepage-fade-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-75px);
+    filter: blur(6px) brightness(4);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0) brightness(1);
+  }
+}
+
+body.user_page span,
+body:has(.user_page) span {
+  color: #ff8383;
+}
+
+/* GAME HOVER */
+/* The hover is detected on the card (.game_cell), which never changes size,
+   but only the thumbnail inside it scales. So the hitbox stays put and the
+   card can't flicker in and out of hover when the mouse is on its edge. */
+.user_page .game_grid_widget .game_cell:hover .game_thumb {
+  animation: homepage-game-shake .22s cubic-bezier(.22, 1, .36, 1);
+  transform: scale(1.06);
+}
+
+@keyframes homepage-game-shake {
+  0% {
+    transform: scale(.9) translateY(-2px);
+  }
+  15% {
+    transform: scale(1);
+  }
+  30%, 55%, 75% {
+    transform: scale(1.09);
+  }
+  90% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+/* Brightness flash only on the thumbnail image, so the outline and shadow keep their colours */
+.user_page .game_grid_widget .game_cell:hover .game_thumb img {
+  animation: homepage-game-flash .22s cubic-bezier(.22, 1, .36, 1);
+  filter: brightness(1.2) saturate(1.4);
+}
+
+@keyframes homepage-game-flash {
+  0% {
+    filter: brightness(1.2) saturate(1.5);
+  }
+  10% {
+    filter: brightness(2) saturate(1.2);
+  }
+  20% {
+    filter: brightness(2) saturate(1.5);
+  }
+  30% {
+    filter: brightness(2) saturate(1.8);
+  }
+  50% {
+    filter: brightness(2) saturate(1.6);
+  }
+  70% {
+    filter: brightness(1.8) saturate(1.4);
+  }
+  80% {
+    filter: brightness(1.7) saturate(1.3);
+  }
+  90% {
+    filter: brightness(1.4) saturate(1.2);
+  }
+  100% {
+    filter: brightness(1.2) saturate(1.4);
+  }
+}
+
+/* COLLECTIONS */
+.user_page .purchased_games,
+.user_page .collection_row {
+  border-block: 3px ridge #c3cbff;
+  padding: 50px 0 0;
+  background: #000306;
+  line-height: 32px;
+  margin-bottom: 30px;
+}
+
+/* DIVIDER */
+.user_page hr.style-two {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, .75), transparent);
+}
+
+/* CURSORS */
+body.user_page a,
+body:has(.user_page) a,
+body.user_page .button:hover,
+body:has(.user_page) .button:hover {
+  cursor: url("https://imgur.com/UzYNGxH.png") 2 2, auto;
+}
+
+.user_page .game_grid_widget .game_cell .game_thumb,
+.user_page .game_grid_widget .game_cell .gif_overlay:hover,
+body.user_page img:hover,
+body:has(.user_page) img:hover {
+  cursor: url("https://i.imgur.com/UzYNGxH.png") 2 2, pointer;
+}
+
+/* LINKS */
+body.user_page a:hover,
+body:has(.user_page) a:hover {
+  color: yellow;
+}
+
+/* GAME GRID TEXT */
+.user_page .mode_grid .user_game_grid .game_cell_data {
+  text-align: center;
+  text-shadow: 2px 2px 0 #3a0000;
+  background: url("") center no-repeat;
+  padding-inline: 60px;
+}
+
+.user_page .mode_grid .user_game_grid .game_cell_data .game_title a.title {
+  font-size: larger;
+  font-weight: 900;
+}
+
+/* PROFILE LINKS */
+.user_page .user_links {
+  background: url("https://imgur.com/W4M8BAF.png") top/cover no-repeat;
+  padding: 50px 40px 80px 140px;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* PROFILE DESCRIPTION */
+.user_page .user_profile.formatted {
+  background: url("https://imgur.com/2OnbdO9.png") top/contain no-repeat;
+  padding: 5px 25px 120px;
+  text-shadow: 1px 3px 3px #1c043778;
+}
+
+/* GAME GRID */
+.user_page .game_grid_widget .game_cell {
+  min-width: 0;
+}
+
+.user_page .mode_grid .user_game_grid {
+  --itchio_grid_gap: 20px;
+  --itchio_grid_cell_width: 306px;
+  --itchio_grid_cell_columns: 3;
+  grid-template-columns: repeat(3, 306px);
+}
+
+/* SALE TAG */
+.user_page .game_grid_widget .game_cell .meta_tag .sale_tag {
+  background: linear-gradient(to top, #34a0f2, black);
+}
+
+/* PROFILE HOVER */
+.user_page .user_links:hover,
+.user_page .user_profile.formatted:hover {
+  animation: homepage-bounce-up-down .66s ease-out infinite;
+}
+
+@keyframes homepage-bounce-up-down {
+  0%, 100% {
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.005);
+    filter: blur(0) brightness(1.1) contrast(1.01);
+  }
+}
+
+/* ---------- GAME CARDS ---------- */
+
+/* Rounded, clipped thumbnails with no white box behind them.
+   Comic-book look: subtle soft-cream outline + hard dark-maroon drop, no blur */
+.user_page .game_grid_widget .game_cell .game_thumb {
+  overflow: hidden !important;
+  border-radius: 20px !important;
+  background-color: transparent !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 225, 190, 0.3),
+    6px 7px 0 3px #3a0000 !important;
+  transform: scale(1);
+  transition:
+    transform 0.3s cubic-bezier(.25, .8, .35, 1),
+    box-shadow 0.3s ease !important;
+}
+
+.user_page .game_grid_widget .game_cell .game_thumb img {
+  border-radius: 20px !important;
+  background-color: transparent !important;
+  transition: filter 0.3s ease;
+}
+
+/* Hover: outline lights up gold and the shadow drops further */
+.user_page .game_grid_widget .game_cell:hover .game_thumb {
+  box-shadow:
+    0 0 0 3px #ffd782,
+    9px 11px 0 3px #3a0000 !important;
+}
