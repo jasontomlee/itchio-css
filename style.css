@@ -1,0 +1,86 @@
+body {
+  cursor: url("https://i.imgur.com/IPUzPb1.png"), auto;
+}
+
+span {
+  color: #ff8383;
+}
+
+a:hover {
+  color: red;
+  cursor: url("https://i.imgur.com/aDQzGWr.png") 2 2, pointer;
+}
+
+a,
+.button:hover {
+  cursor: url("https://i.imgur.com/B5iPy6m.png") 2 2, pointer;
+}
+
+.game_grid_widget .game_cell .game_thumb,
+.game_grid_widget .game_cell .gif_overlay:hover {
+  cursor: url("https://i.imgur.com/B5iPy6m.png") 2 2, pointer;
+}
+
+img:hover {
+  cursor: url("https://i.imgur.com/gBpDmkL.png") 2 2, pointer;
+}
+
+.main img:hover,
+.inner_column .button,
+.inner_column .button:hover,
+.inner_column .button:active {
+  animation: bounce-up-down 1.33s ease-out infinite;
+}
+
+@keyframes bounce-up-down {
+  0% {
+  }
+
+  60% {
+    opacity: 100;
+    transform: translateY(-5px) scale(1.02);
+    filter: blur(0px) brightness(1.02) contrast(1.03);
+  }
+
+  100% {
+  }
+}
+
+.view_game_page .button:hover {
+  animation: bounce-up-down 0.36s ease-out infinite;
+}
+
+@keyframes bounce-up-down {
+  0% {
+  }
+
+  66% {
+    opacity: 100;
+    transform: translateY(-3px) scale(1.02);
+    filter: blur(0px) brightness(1.2) contrast(1.02);
+  }
+
+  100% {
+  }
+}
+
+/* ROUND ALL PROJECT PAGE IMAGES */
+.formatted img,
+.screenshot img,
+.screenshot_container img,
+.game_page img {
+  border-radius: 20px !important;
+}
+
+/* CLIP SCREENSHOT CONTAINERS */
+.screenshot,
+.screenshot_container {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+.user_formatted img,
+.user_formatted iframe {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
