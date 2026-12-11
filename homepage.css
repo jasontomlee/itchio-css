@@ -30,7 +30,6 @@ body:has(.user_page) {
   cursor: url("https://i.imgur.com/t6WCljH.png"), auto;
   opacity: 0;
   animation: homepage-fade-in-right .75s .2s forwards;
-  background: url("https://i.imgur.com/gdWSd2h.png") center/cover fixed no-repeat;
   border-color: #343642;
 }
 
